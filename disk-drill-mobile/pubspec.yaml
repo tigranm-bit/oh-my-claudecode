@@ -1,0 +1,46 @@
+name: snap_rescue
+description: >-
+  SnapRescue helps you find, organize, and copy to safety the photos and videos
+  already reachable on your own device — OS trash, accessible caches, and folders
+  you grant. Fully offline. No raw undelete or data carving.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Media store access (gallery indexing, thumbnails, save-to-gallery).
+  photo_manager: ^3.2.0
+  # Scoped media permission requests.
+  permission_handler: ^11.3.0
+  # App-owned directories for the cache sweep whitelist.
+  path_provider: ^2.1.0
+  # User-granted folder selection (SAF).
+  file_picker: ^8.0.0
+  # State management + provider wiring for the UI layer.
+  flutter_riverpod: ^2.5.0
+  # Lazy video thumbnails.
+  video_thumbnail: ^0.5.3
+  # OS share sheet for exporting recovered media.
+  share_plus: ^9.0.0
+  # OS-version gating (Android SDK int) for scoped permissions/trash.
+  device_info_plus: ^10.0.0
+  # MIME classification during file sweeps.
+  mime: ^1.0.0
+  # Date/size formatting for the UI.
+  intl: ^0.19.0
+  # Path normalization for the sweep whitelist.
+  path: ^1.9.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
