@@ -40,7 +40,7 @@ class CapabilityNotice extends StatelessWidget {
         child: Row(
           children: [
             Icon(Icons.verified_user_outlined,
-                size: 18, color: scheme.primary),
+                size: 18, color: scheme.primary,),
             const SizedBox(width: 8),
             Expanded(
               child: Text(

@@ -133,10 +133,13 @@ void main() {
 
     test('distinct identities are all kept', () {
       final service = buildService();
+      // Distinct files carry distinct content signatures (size/mtime), so
+      // identity dedupe keeps all three without the content-signature pass
+      // merging them.
       final raw = [
-        cacheItem('/x/a.jpg'),
-        cacheItem('/x/b.jpg'),
-        galleryItem('asset-1'),
+        cacheItem('/x/a.jpg', size: 100),
+        cacheItem('/x/b.jpg', size: 200),
+        galleryItem('asset-1', size: 300),
       ];
       final out = service.consolidate(raw, ScanSort.byDate);
       expect(out, hasLength(3));
@@ -196,7 +199,10 @@ void main() {
   group('startScan pipeline (fake repo)', () {
     test('emits stages in order and finishes at done', () async {
       final service = buildService(
-        trash: [trashItem('/x/a.jpg'), trashItem('/x/b.jpg')],
+        trash: [
+          trashItem('/x/a.jpg', size: 100),
+          trashItem('/x/b.jpg', size: 200),
+        ],
       );
       const config = ScanConfig(
         enabledSources: {RecoverySource.osTrash},

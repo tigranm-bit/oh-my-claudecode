@@ -59,7 +59,7 @@ class ItemDetailScreen extends ConsumerWidget {
                   ('Size', formatBytes(item.sizeBytes)),
                   ('Modified', formatDateTime(item.dateModified)),
                   ('In OS trash', item.isDeleted ? 'Yes' : 'No'),
-                ]),
+                ],),
                 const SizedBox(height: 24),
                 Text('Recover this item', style: theme.textTheme.titleMedium),
                 const SizedBox(height: 12),
@@ -120,7 +120,7 @@ class _Preview extends ConsumerWidget {
           if (bytes == null || bytes.isEmpty) {
             return Center(
               child: Icon(mediaTypeIcon(item.type),
-                  size: 64, color: scheme.onSurfaceVariant),
+                  size: 64, color: scheme.onSurfaceVariant,),
             );
           }
           return Image.memory(bytes, fit: BoxFit.contain);

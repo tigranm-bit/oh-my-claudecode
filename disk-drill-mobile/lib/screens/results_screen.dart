@@ -125,10 +125,10 @@ class _EmptyState extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(Icons.image_search_outlined,
-                size: 48, color: theme.colorScheme.onSurfaceVariant),
+                size: 48, color: theme.colorScheme.onSurfaceVariant,),
             const SizedBox(height: 12),
             Text('Nothing matches these filters',
-                style: theme.textTheme.titleMedium),
+                style: theme.textTheme.titleMedium,),
             const SizedBox(height: 6),
             Text(
               'Try clearing the filters, or run a new scan with more sources '
@@ -155,7 +155,7 @@ class _RecoverBar extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     return Container(
       padding: EdgeInsets.fromLTRB(
-          16, 12, 16, 12 + MediaQuery.of(context).padding.bottom),
+          16, 12, 16, 12 + MediaQuery.of(context).padding.bottom,),
       decoration: BoxDecoration(
         color: scheme.surface,
         border: Border(top: BorderSide(color: scheme.outlineVariant)),

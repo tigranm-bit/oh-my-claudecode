@@ -21,7 +21,7 @@ class HomeScreen extends ConsumerWidget {
   /// when it cannot. iOS does not expose "Recently Deleted" to third-party
   /// apps, so we never present a fake OS-trash source there.
   static ({bool available, String? reason}) _availability(
-      RecoverySource source) {
+      RecoverySource source,) {
     switch (source) {
       case RecoverySource.osTrash:
         if (Platform.isIOS) {
@@ -161,7 +161,7 @@ class _SourceTile extends StatelessWidget {
               value: enabled && !unavailable,
               onChanged: unavailable ? null : onChanged,
               secondary: Icon(info.icon,
-                  color: unavailable ? scheme.outline : scheme.primary),
+                  color: unavailable ? scheme.outline : scheme.primary,),
               title: Text(info.label),
               subtitle: Text(info.description),
               isThreeLine: true,
@@ -219,7 +219,7 @@ class _FoldersSection extends StatelessWidget {
             Row(
               children: [
                 Icon(Icons.create_new_folder_outlined,
-                    color: theme.colorScheme.secondary),
+                    color: theme.colorScheme.secondary,),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text('My folders', style: theme.textTheme.titleMedium),
@@ -248,7 +248,7 @@ class _FoldersSection extends StatelessWidget {
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.folder_outlined),
                   title: Text(truncatePath(p, max: 40),
-                      overflow: TextOverflow.ellipsis),
+                      overflow: TextOverflow.ellipsis,),
                   trailing: IconButton(
                     icon: const Icon(Icons.close),
                     onPressed: () => onRemove(p),
@@ -273,7 +273,7 @@ class _StartBar extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     return Container(
       padding: EdgeInsets.fromLTRB(
-          16, 12, 16, 12 + MediaQuery.of(context).padding.bottom),
+          16, 12, 16, 12 + MediaQuery.of(context).padding.bottom,),
       decoration: BoxDecoration(
         color: scheme.surface,
         border: Border(top: BorderSide(color: scheme.outlineVariant)),

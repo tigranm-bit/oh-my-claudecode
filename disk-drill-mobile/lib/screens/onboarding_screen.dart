@@ -61,7 +61,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: Icon(Icons.restore_from_trash_outlined,
-                      color: scheme.onPrimaryContainer, size: 30),
+                      color: scheme.onPrimaryContainer, size: 30,),
                 ),
                 const SizedBox(width: 14),
                 Expanded(
@@ -70,7 +70,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     children: [
                       Text('SnapRescue',
                           style: theme.textTheme.headlineSmall
-                              ?.copyWith(fontWeight: FontWeight.w700)),
+                              ?.copyWith(fontWeight: FontWeight.w700),),
                       Text(
                         'Find your own lost photos & videos',
                         style: theme.textTheme.bodyMedium
@@ -93,7 +93,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             const CapabilityNotice(),
             const SizedBox(height: 24),
             Text('Access SnapRescue needs',
-                style: theme.textTheme.titleMedium),
+                style: theme.textTheme.titleMedium,),
             const SizedBox(height: 12),
             PermissionCard(
               icon: Icons.photo_library_outlined,
@@ -120,7 +120,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text('Folders are asked for one at a time',
-                              style: theme.textTheme.titleSmall),
+                              style: theme.textTheme.titleSmall,),
                           const SizedBox(height: 6),
                           Text(
                             'SnapRescue does NOT request broad storage access. '

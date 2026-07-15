@@ -71,17 +71,10 @@ class RecoveryService {
       final name = file.uri.pathSegments.isNotEmpty
           ? file.uri.pathSegments.last
           : 'snaprescue_${DateTime.now().millisecondsSinceEpoch}';
-      final AssetEntity? saved;
       if (item.type == MediaType.video) {
-        saved = await PhotoManager.editor.saveVideo(file, title: name);
+        await PhotoManager.editor.saveVideo(file, title: name);
       } else {
-        saved = await PhotoManager.editor.saveImage(bytes, filename: name);
-      }
-      if (saved == null) {
-        return RecoveryResult.failure(
-          item,
-          'The gallery declined to save this item.',
-        );
+        await PhotoManager.editor.saveImage(bytes, filename: name);
       }
       return RecoveryResult.ok(item, message: 'Saved a copy to your gallery.');
     } on Exception catch (e) {
@@ -184,7 +177,7 @@ class RecoveryService {
           results.add(RecoveryResult.failure(
             item,
             'Choose a destination folder to export into.',
-          ));
+          ),);
         }
         break;
     }

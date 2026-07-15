@@ -57,7 +57,7 @@ class MediaGridTile extends ConsumerWidget {
                   gradient: LinearGradient(
                     begin: Alignment.bottomCenter,
                     end: Alignment.center,
-                    colors: [Colors.black.withOpacity(0.45), Colors.transparent],
+                    colors: [Colors.black.withValues(alpha: 0.45), Colors.transparent],
                   ),
                 ),
               ),
@@ -67,7 +67,7 @@ class MediaGridTile extends ConsumerWidget {
                 right: 6,
                 top: 6,
                 child: Icon(Icons.play_circle_fill,
-                    color: Colors.white, size: 22),
+                    color: Colors.white, size: 22,),
               ),
             Positioned(
               left: 6,
@@ -157,7 +157,7 @@ class _Placeholder extends StatelessWidget {
                 child: CircularProgressIndicator(strokeWidth: 2),
               )
             : Icon(icon ?? Icons.image_outlined,
-                color: scheme.onSurfaceVariant),
+                color: scheme.onSurfaceVariant,),
       ),
     );
   }
@@ -175,7 +175,7 @@ class _Badge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.9),
+        color: color.withValues(alpha: 0.9),
         borderRadius: BorderRadius.circular(8),
       ),
       child: Row(

@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:snap_rescue/models/recoverable_item.dart';
 
-import 'screens/onboarding_screen.dart';
 import 'screens/home_screen.dart';
-import 'screens/scan_progress_screen.dart';
-import 'screens/results_screen.dart';
 import 'screens/item_detail_screen.dart';
+import 'screens/onboarding_screen.dart';
 import 'screens/recovery_screen.dart';
+import 'screens/results_screen.dart';
+import 'screens/scan_progress_screen.dart';
 
 /// Named route constants for the six SnapRescue screens.
 class AppRoutes {

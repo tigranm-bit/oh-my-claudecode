@@ -96,7 +96,7 @@ class FilterBar extends ConsumerWidget {
                     start: picked.start,
                     end: picked.end.add(const Duration(days: 1)),
                   ),
-                ));
+                ),);
               }
             },
             onClear: filter.dateRange == null

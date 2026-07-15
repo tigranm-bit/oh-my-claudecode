@@ -176,54 +176,66 @@ class _RecoveryScreenState extends ConsumerState<RecoveryScreen> {
     return FilledButton.icon(
       onPressed: _destination == null ? null : _run,
       icon: const Icon(Icons.play_arrow),
-      label: Text(_destination == null
-          ? 'Choose a destination'
-          : 'Recover ${widget.items.length} '
-              '${widget.items.length == 1 ? "item" : "items"}'),
+      label: Text(
+        _destination == null
+            ? 'Choose a destination'
+            : 'Recover ${widget.items.length} '
+                '${widget.items.length == 1 ? "item" : "items"}',
+      ),
     );
   }
 
   Widget _buildChooser(ThemeData theme) {
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        Text('Where should recovered copies go?',
-            style: theme.textTheme.titleMedium),
-        const SizedBox(height: 4),
-        Text(
-          'Each item is recovered independently — you’ll see a per-item result '
-          'at the end.',
-          style: theme.textTheme.bodySmall
-              ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-        ),
-        const SizedBox(height: 16),
-        _destinationTile(
-          RecoveryDestination.trashRestore,
-          Icons.restore,
-          'Restore in place',
-          _anyTrashed
-              ? 'Move trashed items back with the OS’s approval'
-              : 'Only available for items currently in the OS trash',
-        ),
-        _destinationTile(
-          RecoveryDestination.gallery,
-          Icons.photo_library_outlined,
-          'Save to photo library',
-          'Copy the items into your gallery',
-        ),
-        _destinationTile(
-          RecoveryDestination.folder,
-          Icons.folder_open_outlined,
-          'Export to a folder',
-          'Pick a folder to save copies into',
-        ),
-        _destinationTile(
-          RecoveryDestination.share,
-          Icons.ios_share,
-          'Share',
-          'Send copies to another app',
-        ),
-      ],
+    return RadioGroup<RecoveryDestination>(
+      groupValue: _destination,
+      onChanged: (v) {
+        if (v != null && _isEnabled(v)) {
+          setState(() => _destination = v);
+        }
+      },
+      child: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Text(
+            'Where should recovered copies go?',
+            style: theme.textTheme.titleMedium,
+          ),
+          const SizedBox(height: 4),
+          Text(
+            'Each item is recovered independently — you’ll see a per-item result '
+            'at the end.',
+            style: theme.textTheme.bodySmall
+                ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+          ),
+          const SizedBox(height: 16),
+          _destinationTile(
+            RecoveryDestination.trashRestore,
+            Icons.restore,
+            'Restore in place',
+            _anyTrashed
+                ? 'Move trashed items back with the OS’s approval'
+                : 'Only available for items currently in the OS trash',
+          ),
+          _destinationTile(
+            RecoveryDestination.gallery,
+            Icons.photo_library_outlined,
+            'Save to photo library',
+            'Copy the items into your gallery',
+          ),
+          _destinationTile(
+            RecoveryDestination.folder,
+            Icons.folder_open_outlined,
+            'Export to a folder',
+            'Pick a folder to save copies into',
+          ),
+          _destinationTile(
+            RecoveryDestination.share,
+            Icons.ios_share,
+            'Share',
+            'Send copies to another app',
+          ),
+        ],
+      ),
     );
   }
 
@@ -238,8 +250,7 @@ class _RecoveryScreenState extends ConsumerState<RecoveryScreen> {
       margin: const EdgeInsets.only(bottom: 10),
       child: RadioListTile<RecoveryDestination>(
         value: dest,
-        groupValue: _destination,
-        onChanged: enabled ? (v) => setState(() => _destination = v) : null,
+        enabled: enabled,
         secondary: Icon(icon),
         title: Text(title),
         subtitle: Text(subtitle),
@@ -293,19 +304,24 @@ class _RecoveryScreenState extends ConsumerState<RecoveryScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 LinearProgressIndicator(
-                    value: total == 0 ? null : done / total),
+                  value: total == 0 ? null : done / total,
+                ),
                 const SizedBox(height: 8),
-                Text('Recovering $done of $total…',
-                    style: theme.textTheme.bodySmall),
+                Text(
+                  'Recovering $done of $total…',
+                  style: theme.textTheme.bodySmall,
+                ),
               ],
             ),
           ),
         const SizedBox(height: 12),
-        ...widget.items.map((item) => _ProgressRow(
-              item: item,
-              phase: _phase[item.id] ?? _ItemPhase.pending,
-              message: _messages[item.id],
-            )),
+        ...widget.items.map(
+          (item) => _ProgressRow(
+            item: item,
+            phase: _phase[item.id] ?? _ItemPhase.pending,
+            message: _messages[item.id],
+          ),
+        ),
       ],
     );
   }

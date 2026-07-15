@@ -55,7 +55,7 @@ class ScanService {
     final level = await _permissions.currentAccessLevel();
     if (level == MediaAccessLevel.denied) {
       // Nothing accessible; emit an honest, empty completion.
-      yield ScanProgress(
+      yield const ScanProgress(
         stage: ScanStage.done,
         found: 0,
         scanned: 0,

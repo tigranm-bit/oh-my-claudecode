@@ -47,7 +47,7 @@ class PermissionCard extends StatelessWidget {
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(title,
-                      style: Theme.of(context).textTheme.titleMedium),
+                      style: Theme.of(context).textTheme.titleMedium,),
                 ),
                 _StatusChip(status: status),
               ],
